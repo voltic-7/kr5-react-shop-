@@ -4,9 +4,7 @@ export const VALIDATION_PATTERNS = {
   phone: /^\+7\s\(\d{3}\)\s\d{3}-\d{2}-\d{2}$/
 };
 
-/**
- * Форматирует телефонный номер стандарта РФ: +7 (XXX) XXX-XX-XX.
- */
+// Маска номера телефона РФ: +7 (XXX) XXX-XX-XX
 export function formatPhoneMask(rawValue = '') {
   if (!rawValue || rawValue === '+') {
     return '';
@@ -62,9 +60,7 @@ function validateCommonContactFields(formData, errors) {
   }
 }
 
-/**
- * Валидация основной формы заявки (/order).
- */
+// Проверка основной формы заявки (/order)
 export function validateOrderForm(formData) {
   const errors = {};
   validateCommonContactFields(formData, errors);
@@ -85,9 +81,7 @@ export function validateOrderForm(formData) {
   return errors;
 }
 
-/**
- * Валидация формы быстрого заказа в модальном окне.
- */
+// Проверка формы быстрого заказа в модальном окне
 export function validateQuickOrderForm(formData) {
   const errors = {};
   validateCommonContactFields(formData, errors);
@@ -103,9 +97,7 @@ export function validateQuickOrderForm(formData) {
   return errors;
 }
 
-/**
- * Валидация формы обратной связи (/feedback).
- */
+// Проверка формы обратной связи (/feedback)
 export function validateFeedbackForm(formData) {
   const errors = {};
   const name = (formData.name || '').trim();

@@ -72,7 +72,7 @@ function CartPage({
           Корзина товаров
         </Typography>
         <Typography color="text.secondary">
-          Управляйте выбранными товарами, применяйте промокод и переходите к оформлению заказа.
+          Здесь отображаются все выбранные вами товары. Вы можете изменить количество, применить промокод или перейти к оформлению заказа.
         </Typography>
       </Box>
 
@@ -283,7 +283,7 @@ function CartPage({
             {summary.discount > 0 && (
               <Box sx={{ display: 'flex', justifyContent: 'space-between', color: 'success.main' }}>
                 <Typography>Скидка по промокоду (10%):</Typography>
-                <Typography sx={{ fontWeight: 600 }}>−{formatPrice(summary.discount)}</Typography>
+                <Typography sx={{ fontWeight: 600 }}>-{formatPrice(summary.discount)}</Typography>
               </Box>
             )}
 

@@ -117,7 +117,7 @@ function ProductCard({
         >
           {getProductStatus(product)}{' '}
           <Box component="span" sx={{ color: 'text.secondary', fontWeight: 400 }}>
-            · Рейтинг {product.rating}/5
+            | Рейтинг {product.rating}/5
           </Box>
         </Typography>
       </CardContent>

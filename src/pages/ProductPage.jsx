@@ -189,7 +189,7 @@ function ProductPage({ favorites, onAddToCart, onToggleFavorite, onQuickOrder })
                 ? `В наличии (${product.inStock} шт.)`
                 : getProductStatus(product)}
               <Box component="span" sx={{ color: 'text.secondary', fontWeight: 400 }}>
-                {' '}· Рейтинг: {product.rating}/5
+                {' '}| Рейтинг: {product.rating}/5
               </Box>
             </Typography>
 

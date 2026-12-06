@@ -17,9 +17,7 @@ export const CATEGORY_LABELS = {
   favorites: 'Избранное'
 };
 
-/**
- * Преобразует относительный путь ресурса с учётом BASE_URL Vite.
- */
+// Путь к файлу с учётом BASE_URL Vite
 export function resolveAssetPath(path = '') {
   if (!path) return '';
   if (path.startsWith('http://') || path.startsWith('https://')) {
@@ -29,9 +27,7 @@ export function resolveAssetPath(path = '') {
   return `${import.meta.env.BASE_URL}${cleanPath}`;
 }
 
-/**
- * Форматирует число в строку цены вида "12 000 руб.".
- */
+// Форматирование цены вида "12 000 руб."
 export function formatPrice(price) {
   if (typeof price !== 'number' || Number.isNaN(price)) {
     return '0 руб.';
@@ -39,32 +35,24 @@ export function formatPrice(price) {
   return `${price.toLocaleString('ru-RU')} руб.`;
 }
 
-/**
- * Вычисляет размер скидки в рублях.
- */
+// Сумма скидки в рублях
 export function calculateDiscount(price, discountPercent) {
   if (!price || !discountPercent) return 0;
   return Math.round((price * discountPercent) / 100);
 }
 
-/**
- * Вычисляет итоговую цену товара с учётом скидки.
- */
+// Итоговая цена с учётом скидки
 export function calculateFinalPrice(price, discountPercent) {
   return price - calculateDiscount(price, discountPercent);
 }
 
-/**
- * Возвращает текстовый статус наличия товара.
- */
+// Статус наличия товара
 export function getProductStatus(product) {
   if (!product) return 'Неизвестно';
   return product.isAvailable ? 'В наличии' : 'Нет в наличии';
 }
 
-/**
- * Регистронезависимый поиск по названию и описанию товара.
- */
+// Поиск по названию и описанию
 export function searchProducts(products, query = '') {
   const cleanQuery = String(query).trim().toLowerCase();
   if (!cleanQuery) {
@@ -78,9 +66,7 @@ export function searchProducts(products, query = '') {
   });
 }
 
-/**
- * Фильтрация товаров по категории или специальным группам (popular, new, favorites).
- */
+// Фильтрация по категории, новинкам, популярным и избранному
 export function filterProductsByCategory(products, category = 'all', favorites = []) {
   if (!category || category === 'all') {
     return products;
@@ -97,9 +83,7 @@ export function filterProductsByCategory(products, category = 'all', favorites =
   return products.filter((product) => product.category === category);
 }
 
-/**
- * Фильтрация товаров по диапазону цен (От / До).
- */
+// Фильтрация по цене (От и До)
 export function filterProductsByPrice(products, minPrice = '', maxPrice = '') {
   const min = minPrice === '' ? 0 : Number(minPrice);
   const max = maxPrice === '' ? Infinity : Number(maxPrice);
@@ -111,9 +95,7 @@ export function filterProductsByPrice(products, minPrice = '', maxPrice = '') {
   });
 }
 
-/**
- * Сортировка копии массива товаров без мутации исходного списка.
- */
+// Сортировка копии массива без изменения исходного списка
 export function sortProducts(products, sortType = 'popular') {
   const copy = [...products];
 
@@ -131,13 +113,11 @@ export function sortProducts(products, sortType = 'popular') {
     });
   }
 
-  // По умолчанию — сначала популярные товары
+  // По умолчанию сначала популярные товары
   return copy.sort((a, b) => Number(Boolean(b.isPopular)) - Number(Boolean(a.isPopular)));
 }
 
-/**
- * Комплексная подготовка видимого списка товаров для каталога.
- */
+// Подготовка списка товаров с учётом поиска, фильтров и сортировки
 export function getPreparedProducts(products, options = {}) {
   const {
     search = '',
@@ -156,9 +136,7 @@ export function getPreparedProducts(products, options = {}) {
   return result;
 }
 
-/**
- * Подсчёт количества товаров, суммы, скидки по промокоду FOOTBALL10 и итога корзины.
- */
+// Подсчёт количества, суммы и скидки по промокоду FOOTBALL10
 export function calculateCartSummary(cartItems, promoCode = '') {
   const count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -170,16 +148,12 @@ export function calculateCartSummary(cartItems, promoCode = '') {
   return { count, subtotal, discount, total, promoCode: normalizedPromo };
 }
 
-/**
- * Количество доступных к покупке товаров в каталоге.
- */
+// Количество товаров в наличии
 export function countAvailableProducts(products) {
   return products.filter((product) => product.isAvailable).length;
 }
 
-/**
- * Средняя цена товара в каталоге.
- */
+// Средняя цена по каталогу
 export function calculateAveragePrice(products) {
   if (!products.length) return 0;
   const sum = products.reduce((acc, product) => acc + product.price, 0);

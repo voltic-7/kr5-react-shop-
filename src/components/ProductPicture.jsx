@@ -1,8 +1,6 @@
 import { resolveAssetPath } from '../utils/productUtils';
 
-/**
- * Адаптивное изображение с поддержкой WebP/JPEG srcset из public/images/responsive.
- */
+// Адаптивная картинка товара (WebP и JPEG)
 function ProductPicture({
   image,
   imageResponsive,

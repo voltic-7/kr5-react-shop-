@@ -1,8 +1,6 @@
 import { createTheme } from '@mui/material/styles';
 
-/**
- * Тема Material UI в классической палитре FootballShop (светлая по умолчанию).
- */
+// Светлая и тёмная тема магазина FootballShop
 export function createShopTheme(mode = 'light') {
   const isDark = mode === 'dark';
 

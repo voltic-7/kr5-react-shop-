@@ -168,7 +168,7 @@ function CatalogPage({ favorites, onAddToCart, onToggleFavorite, onQuickOrder })
           {pageTitle}
         </Typography>
         <Typography variant="body1" color="text.secondary">
-          Широкий ассортимент футбольной экипировки, бутс, мячей и вратарских перчаток от ведущих производителей.
+          На этой странице представлен широкий ассортимент футбольной экипировки от ведущих производителей. Используйте фильтры для удобного поиска по категориям и цене.
         </Typography>
       </Box>
 

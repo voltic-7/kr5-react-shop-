@@ -1,8 +1,6 @@
 import { TextField } from '@mui/material';
 
-/**
- * Переиспользуемое controlled-поле формы на базе Material UI TextField.
- */
+// Поле формы с выводом ошибки на базе TextField
 function FormField({
   label,
   name,
